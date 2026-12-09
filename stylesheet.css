@@ -1,0 +1,15 @@
+.glivewall-backdrop {
+	background-color: transparent;
+}
+
+.glivewall-surface {
+	background-color: #0b0c10;
+}
+
+.glivewall-surface-transparent {
+	background-color: transparent;
+}
+
+.glivewall-dim-overlay {
+	background-color: #000000;
+}

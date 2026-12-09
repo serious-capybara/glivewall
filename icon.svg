@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frame-bg" x1="12" y1="18" x2="116" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c71d8"/>
+      <stop offset="55%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#613583"/>
+    </linearGradient>
+    <linearGradient id="wave-glow" x1="20" y1="54" x2="108" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99c1f1" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="ridge-back" x1="64" y1="52" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a5fb4" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#241f31" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="64" y1="14" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#77767b"/>
+      <stop offset="100%" stop-color="#3d3846"/>
+    </linearGradient>
+    <clipPath id="screen-clip">
+      <rect x="14" y="20" width="100" height="74" rx="10" ry="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- Stand base -->
+  <path d="M52 102 L76 102 L79 112 L49 112 Z" fill="#5e5c64"/>
+  <rect x="38" y="110" width="52" height="6" rx="3" fill="#77767b"/>
+
+  <!-- Display outer bezel (high contrast on both light and dark themes) -->
+  <rect x="8" y="14" width="112" height="88" rx="15" ry="15" fill="url(#bezel)" stroke="#9a9996" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Screen interior -->
+  <g clip-path="url(#screen-clip)">
+    <rect x="14" y="20" width="100" height="74" fill="url(#frame-bg)"/>
+
+    <!-- Subtle sun/orb -->
+    <circle cx="90" cy="40" r="10" fill="#f9f06b" fill-opacity="0.88"/>
+
+    <!-- Motion wave arcs -->
+    <path d="M12 58 C34 40, 56 72, 82 52 C96 42, 108 46, 118 54" fill="none" stroke="url(#wave-glow)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M12 68 C38 50, 62 80, 90 61 C101 54, 110 56, 118 62" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Stylized horizon ridge -->
+    <path d="M14 94 L14 74 C34 64, 48 76, 66 67 C84 58, 96 68, 114 62 L114 94 Z" fill="url(#ridge-back)"/>
+
+    <!-- Clean live-playback badge -->
+    <circle cx="64" cy="57" r="15" fill="#1e1e26" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M59.5 49.5 L72 57 L59.5 64.5 Z" fill="#ffffff"/>
+  </g>
+</svg>

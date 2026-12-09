@@ -1,0 +1,23 @@
+{
+  "description": "Lightweight desktop and lockscreen live wallpaper extension (video & slideshow) designed as the companion backdrop extension to work seamlessly alongside gWidgets.",
+  "gettext-domain": "glivewall@serious-capybara",
+  "name": "gLiveWall",
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.glivewall",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/serious-capybara/glivewall",
+  "uuid": "glivewall@serious-capybara",
+  "version": 1,
+  "version-name": "0.1.0"
+}

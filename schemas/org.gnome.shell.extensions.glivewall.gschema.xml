@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="glivewall@serious-capybara">
+  <enum id="org.gnome.shell.extensions.glivewall.ScalingMode">
+    <value value="0" nick="cover"/>
+    <value value="1" nick="fit"/>
+    <value value="2" nick="stretch"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.glivewall.PlaylistOrder">
+    <value value="0" nick="sequential"/>
+    <value value="1" nick="shuffle"/>
+    <value value="2" nick="random"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.glivewall.PlaylistStart">
+    <value value="0" nick="random"/>
+    <value value="1" nick="first-by-name"/>
+    <value value="2" nick="last-played"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.glivewall.ActionOnEnd">
+    <value value="0" nick="loop"/>
+    <value value="1" nick="pause"/>
+    <value value="2" nick="next-file"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.glivewall.ActionOnBlank">
+    <value value="0" nick="cached-screenshot"/>
+    <value value="1" nick="system-wallpaper"/>
+    <value value="2" nick="dark-fallback"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.glivewall" path="/org/gnome/shell/extensions/glivewall/">
+    <!-- General -->
+    <key name="desktop-enabled" type="b">
+      <default>true</default>
+      <summary>Enable desktop live wallpaper</summary>
+      <description>Toggle live video or slideshow playback on the desktop background.</description>
+    </key>
+
+    <key name="lockscreen-enabled" type="b">
+      <default>true</default>
+      <summary>Enable lockscreen live wallpaper</summary>
+      <description>Toggle live video or slideshow playback on the lockscreen.</description>
+    </key>
+
+    <key name="startup-delay-ms" type="i">
+      <range min="0" max="5000"/>
+      <default>1200</default>
+      <summary>Startup video delay in milliseconds</summary>
+      <description>Show the cached screenshot immediately on boot or reload before starting video decoding.</description>
+    </key>
+
+    <key name="precache-screenshots" type="b">
+      <default>true</default>
+      <summary>Pre-cache video screenshots automatically</summary>
+      <description>Generate fallback and startup frames automatically whenever a video source is chosen.</description>
+    </key>
+
+    <!-- Desktop -->
+    <key name="desktop-source-path" type="s">
+      <default>''</default>
+      <summary>Desktop wallpaper source path</summary>
+      <description>File or folder path for the desktop live wallpaper or slideshow.</description>
+    </key>
+
+    <key name="desktop-image-duration" type="i">
+      <range min="3" max="3600"/>
+      <default>30</default>
+      <summary>Desktop slideshow image duration</summary>
+      <description>Duration in seconds each desktop photo remains visible before advancing.</description>
+    </key>
+
+    <key name="desktop-scaling-mode" enum="org.gnome.shell.extensions.glivewall.ScalingMode">
+      <default>'cover'</default>
+      <summary>Desktop wallpaper scaling mode</summary>
+      <description>How the desktop wallpaper fills the screen: cover, fit, or stretch.</description>
+    </key>
+
+    <key name="desktop-video-volume" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>Desktop video volume</summary>
+      <description>Audio playback volume percentage for desktop video wallpapers.</description>
+    </key>
+
+    <key name="desktop-playlist-order" enum="org.gnome.shell.extensions.glivewall.PlaylistOrder">
+      <default>'sequential'</default>
+      <summary>Desktop playlist order</summary>
+      <description>Playback order for desktop folder playlists and slideshows.</description>
+    </key>
+
+    <key name="desktop-playlist-start" enum="org.gnome.shell.extensions.glivewall.PlaylistStart">
+      <default>'first-by-name'</default>
+      <summary>Desktop playlist starting item</summary>
+      <description>Item selected first when desktop folder playback starts or reloads.</description>
+    </key>
+
+    <key name="desktop-last-played" type="s">
+      <default>''</default>
+      <summary>Last played desktop item</summary>
+      <description>Full path of the last played desktop wallpaper item.</description>
+    </key>
+
+    <key name="desktop-action-on-end" enum="org.gnome.shell.extensions.glivewall.ActionOnEnd">
+      <default>'loop'</default>
+      <summary>Desktop video playback end action</summary>
+      <description>Behavior when a desktop video finishes playing.</description>
+    </key>
+
+    <key name="desktop-action-on-blank" enum="org.gnome.shell.extensions.glivewall.ActionOnBlank">
+      <default>'cached-screenshot'</default>
+      <summary>Desktop blank fallback action</summary>
+      <description>Fallback displayed if desktop video playback stalls or fails to load.</description>
+    </key>
+
+    <key name="desktop-stop-on-battery" type="b">
+      <default>false</default>
+      <summary>Stop desktop live playback on battery</summary>
+      <description>Pause desktop video or slideshow playback and display a static frame while on battery power.</description>
+    </key>
+
+    <!-- Lockscreen -->
+    <key name="lockscreen-source-path" type="s">
+      <default>''</default>
+      <summary>Lockscreen wallpaper source path</summary>
+      <description>File or folder path for the lockscreen live wallpaper or slideshow.</description>
+    </key>
+
+    <key name="lockscreen-image-duration" type="i">
+      <range min="3" max="3600"/>
+      <default>30</default>
+      <summary>Lockscreen slideshow image duration</summary>
+      <description>Duration in seconds each lockscreen photo remains visible before advancing.</description>
+    </key>
+
+    <key name="lockscreen-scaling-mode" enum="org.gnome.shell.extensions.glivewall.ScalingMode">
+      <default>'cover'</default>
+      <summary>Lockscreen wallpaper scaling mode</summary>
+      <description>How the lockscreen wallpaper fills the screen: cover, fit, or stretch.</description>
+    </key>
+
+    <key name="lockscreen-video-volume" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>Lockscreen video volume</summary>
+      <description>Audio playback volume percentage for lockscreen video wallpapers.</description>
+    </key>
+
+    <key name="lockscreen-playlist-order" enum="org.gnome.shell.extensions.glivewall.PlaylistOrder">
+      <default>'sequential'</default>
+      <summary>Lockscreen playlist order</summary>
+      <description>Playback order for lockscreen folder playlists and slideshows.</description>
+    </key>
+
+    <key name="lockscreen-playlist-start" enum="org.gnome.shell.extensions.glivewall.PlaylistStart">
+      <default>'first-by-name'</default>
+      <summary>Lockscreen playlist starting item</summary>
+      <description>Item selected first when lockscreen folder playback starts or reloads.</description>
+    </key>
+
+    <key name="lockscreen-last-played" type="s">
+      <default>''</default>
+      <summary>Last played lockscreen item</summary>
+      <description>Full path of the last played lockscreen wallpaper item.</description>
+    </key>
+
+    <key name="lockscreen-action-on-end" enum="org.gnome.shell.extensions.glivewall.ActionOnEnd">
+      <default>'loop'</default>
+      <summary>Lockscreen video playback end action</summary>
+      <description>Behavior when a lockscreen video finishes playing.</description>
+    </key>
+
+    <key name="lockscreen-action-on-blank" enum="org.gnome.shell.extensions.glivewall.ActionOnBlank">
+      <default>'cached-screenshot'</default>
+      <summary>Lockscreen blank fallback action</summary>
+      <description>Fallback displayed if lockscreen video playback stalls or fails to load.</description>
+    </key>
+
+    <key name="lockscreen-stop-on-battery" type="b">
+      <default>false</default>
+      <summary>Stop lockscreen live playback on battery</summary>
+      <description>Pause lockscreen video or slideshow playback and display a static frame while on battery power.</description>
+    </key>
+
+    <!-- Lockscreen Password Prompt -->
+    <key name="lockscreen-pause-on-prompt" type="b">
+      <default>true</default>
+      <summary>Pause lockscreen playback during password prompt</summary>
+      <description>Pause video or slideshow playback while the password input prompt is shown.</description>
+    </key>
+
+    <key name="lockscreen-dim-on-prompt" type="b">
+      <default>true</default>
+      <summary>Dim lockscreen wallpaper during password prompt</summary>
+      <description>Darken the lockscreen wallpaper behind the password entry to improve readability.</description>
+    </key>
+
+    <key name="lockscreen-dim-intensity" type="i">
+      <range min="1" max="100"/>
+      <default>45</default>
+      <summary>Lockscreen dim intensity</summary>
+      <description>Strength of the dimming overlay applied during the password prompt (1 to 100).</description>
+    </key>
+
+    <key name="lockscreen-blur-on-prompt" type="b">
+      <default>true</default>
+      <summary>Blur lockscreen wallpaper during password prompt</summary>
+      <description>Apply a background blur to the lockscreen wallpaper while the password prompt is active.</description>
+    </key>
+
+    <key name="lockscreen-blur-radius" type="i">
+      <range min="1" max="100"/>
+      <default>24</default>
+      <summary>Lockscreen blur radius</summary>
+      <description>Blur strength applied to the lockscreen wallpaper during the password prompt.</description>
+    </key>
+
+    <key name="lockscreen-transition-speed" type="i">
+      <range min="250" max="1000"/>
+      <default>400</default>
+      <summary>Lockscreen password prompt transition speed</summary>
+      <description>Duration in milliseconds of the transition animation between normal lockscreen and password prompt.</description>
+    </key>
+  </schema>
+</schemalist>

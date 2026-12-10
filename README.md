@@ -64,7 +64,8 @@ gnome-extensions enable glivewall@serious-capybara
 
 ## Credits
 
-- Built by **serious-capybara** as the companion live wallpaper extension to **[gWidgets](https://github.com/serious-capybara/gwidgets)**.
+- **[serious-capybara](https://github.com/serious-capybara)** — Creator and maintainer of **gLiveWall**, built as the companion live wallpaper extension to **[gWidgets](https://github.com/serious-capybara/gwidgets)**.
+- **[Google Antigravity](https://antigravity.google)** — AI development platform used to build, optimize, and refine **gLiveWall**.
 
 ---
 

@@ -4,6 +4,8 @@
 
 A lightweight, high-performance live video and photo-slideshow wallpaper extension for both your **Desktop** and **Lockscreen** on **GNOME Shell 45–51**.
 
+<img src="./preview.png" alt="gWidgets preview" align="center" onerror="this.style.display='none'"/>
+
 **gLiveWall** is designed as the official companion backdrop extension to **[gWidgets](https://github.com/serious-capybara/gwidgets)** (`gwidgets@serious-capybara.com`). Its desktop layer sits cleanly above GNOME's static wallpaper actors and strictly below `gWidgets`' `.widget-layer`, keeping desktop widgets, drag-and-drop gestures, clicks, and Overview previews smooth and unobstructed.
 
 ---
